@@ -41,7 +41,7 @@
     header {
       background: var(--primary);
       color: #fff;
-      padding: calc(var(--safe-top) + 14px) 20px 22px;
+      padding: calc(var(--safe-top) + 14px) 18px 22px;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
@@ -51,7 +51,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
@@ -72,34 +72,47 @@
       cursor: pointer;
     }
 
+    .header-subtitle {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin: 12px 0 6px 2px;
+      font-weight: 600;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .stat-card {
       background: rgba(255, 255, 255, 0.09);
-      padding: 12px 14px;
-      border-radius: 16px;
-      backdrop-filter: blur(6px);
+      padding: 11px 13px;
+      border-radius: 15px;
+    }
+
+    .stat-card.highlight {
+      background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.3);
     }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: #cbd5e1;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .stat-value {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: #ffffff;
     }
 
     .stat-sub {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: #94a3b8;
       margin-top: 2px;
       display: block;
@@ -111,580 +124,38 @@
       margin: 0 auto;
     }
 
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 4px 10px;
+    }
+
     .section-title {
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin: 0 0 12px 4px;
-    }
-
-    .entry-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .entry-card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .entry-card:active {
-      transform: scale(0.985);
-    }
-
-    .entry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 8px;
-    }
-
-    .entry-station {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-
-    .entry-date {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .entry-price {
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--primary);
-    }
-
-    .entry-details {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .badge {
-      background: #eff6ff;
-      color: var(--accent);
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.76rem;
-    }
-
-    .badge-km {
-      background: #ecfdf5;
-      color: #059669;
-    }
-
-    .badge-pending {
-      background: #fffbeb;
-      color: #d97706;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-    }
-
-    .empty-state p {
-      margin: 8px 0 0;
-      font-size: 0.95rem;
-    }
-
-    /* Botão Flutuante + */
-    .fab {
-      position: fixed;
-      right: 22px;
-      bottom: calc(22px + var(--safe-bottom));
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-size: 2rem;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-      cursor: pointer;
-      z-index: 50;
-    }
-
-    .fab:active {
-      background: var(--accent-hover);
-      transform: scale(0.95);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      background: var(--card);
-      width: 100%;
-      max-width: 600px;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 22px 20px calc(24px + var(--safe-bottom));
-      max-height: 92vh;
-      overflow-y: auto;
-      animation: slideUp 0.22s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .modal-header h2 {
       margin: 0;
-      font-size: 1.2rem;
     }
 
-    .close-btn {
-      background: var(--bg);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
+    .year-filter {
+      font-size: 0.82rem;
+      padding: 4px 8px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 16px; /* Evita zoom automático no iOS */
-      background: #fff;
+      background: var(--card);
       color: var(--text);
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .km-highlight {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      padding: 12px;
-      border-radius: 14px;
-      margin-top: 6px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      font-size: 1rem;
       font-weight: 600;
-      margin-top: 10px;
-      cursor: pointer;
     }
 
-    .btn-danger {
-      width: 100%;
-      padding: 12px;
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      border-radius: 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    .backup-actions {
+    /* Visão Geral Mensal */
+    .monthly-scroll {
       display: flex;
-      flex-direction: column;
       gap: 10px;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="header-top">
-      <h1>Combustível</h1>
-      <button class="backup-btn" onclick="openBackupModal()">Backup</button>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-label">Média Gasta / Depósito</span>
-        <span class="stat-value" id="avgCost">0,00 €</span>
-        <span class="stat-sub" id="totalCostSub">Total: 0,00 €</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Média Km / Depósito</span>
-        <span class="stat-value" id="avgKm">0 km</span>
-        <span class="stat-sub" id="avgConsumptionSub">Consumo: -- L/100km</span>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <p class="section-title">Histórico de Abastecimentos (toca para editar)</p>
-    <div id="entryList" class="entry-list"></div>
-  </main>
-
-  <button class="fab" aria-label="Adicionar abastecimento" onclick="openFormModal()">+</button>
-
-  <!-- Modal Adicionar / Editar -->
-  <div id="formModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'formModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h2 id="modalTitle">Novo Abastecimento</h2>
-        <button class="close-btn" onclick="closeModal('formModal')">✕</button>
-      </div>
-
-      <form id="fuelForm" onsubmit="saveEntry(event)">
-        <input type="hidden" id="entryId" />
-
-        <div class="form-group">
-          <label for="dateInput">Data</label>
-          <input type="date" id="dateInput" required />
-        </div>
-
-        <div class="form-group">
-          <label for="stationInput">Bombas</label>
-          <input type="text" id="stationInput" placeholder="Ex: Galp, Repsol, Prio, Intermarché..." required />
-        </div>
-
-        <div class="form-group">
-          <label for="fuelTypeInput">Tipo de Combustível</label>
-          <select id="fuelTypeInput" required>
-            <option value="Gasolina 95 simples">Gasolina 95 simples</option>
-            <option value="Gasolina 98 simples">Gasolina 98 simples</option>
-            <option value="Gasolina 95 aditivada">Gasolina 95 aditivada</option>
-            <option value="Gasolina 98 aditivada">Gasolina 98 aditivada</option>
-            <option value="Gasóleo simples">Gasóleo simples</option>
-            <option value="Gasóleo aditivado">Gasóleo aditivado</option>
-          </select>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="amountInput">Valor (€)</label>
-            <input type="text" inputmode="decimal" id="amountInput" placeholder="Ex: 115,20" required />
-          </div>
-          <div class="form-group">
-            <label for="litersInput">Litros (L)</label>
-            <input type="text" inputmode="decimal" id="litersInput" placeholder="Ex: 64,50" required />
-          </div>
-        </div>
-
-        <div class="form-group km-highlight">
-          <label for="kmInput">Quilómetros feitos com este depósito (opcional agora)</label>
-          <input type="text" inputmode="decimal" id="kmInput" placeholder="Preenche mais tarde (ex: 780)" />
-        </div>
-
-        <button type="submit" class="btn-primary">Guardar Registo</button>
-        <button type="button" id="deleteBtn" class="btn-danger" style="display:none;" onclick="deleteEntry()">Apagar Registo</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Backup -->
-  <div id="backupModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'backupModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h2>Cópia de Segurança</h2>
-        <button class="close-btn" onclick="closeModal('backupModal')">✕</button>
-      </div>
-      <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0;">
-        Os dados ficam guardados no teu iPhone. Exporta um ficheiro de vez em quando para nunca os perderes.
-      </p>
-      <div class="backup-actions">
-        <button class="btn-primary" onclick="exportData()">Exportar Dados (JSON)</button>
-        <label class="btn-primary" style="text-align:center; background:#334155; display:block; margin-top:4px;">
-          Importar Dados (JSON)
-          <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
-        </label>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'fuel_tracker_entries_v1';
-    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-
-    function parseDecimal(val) {
-      if (!val) return NaN;
-      return parseFloat(String(val).replace(',', '.').trim());
-    }
-
-    function formatCurrency(num) {
-      return num.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-    }
-
-    function formatNumber(num, decimals = 1) {
-      return num.toLocaleString('pt-PT', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    }
-
-    function formatDatePT(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    function getTodayISO() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset();
-      const local = new Date(now.getTime() - (offset * 60 * 1000));
-      return local.toISOString().split('T')[0];
-    }
-
-    function saveToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      render();
-    }
-
-    function render() {
-      // Ordenar por data mais recente primeiro
-      entries.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-
-      // Calcular estatísticas
-      const count = entries.length;
-      const totalCost = entries.reduce((sum, e) => sum + e.amount, 0);
-      const avgCost = count > 0 ? totalCost / count : 0;
-
-      const entriesWithKm = entries.filter(e => e.km && e.km > 0);
-      const totalKm = entriesWithKm.reduce((sum, e) => sum + e.km, 0);
-      const totalLitersWithKm = entriesWithKm.reduce((sum, e) => sum + e.liters, 0);
-      const avgKm = entriesWithKm.length > 0 ? totalKm / entriesWithKm.length : 0;
-      const avgConsumption = totalKm > 0 ? (totalLitersWithKm / totalKm) * 100 : 0;
-
-      document.getElementById('avgCost').textContent = formatCurrency(avgCost);
-      document.getElementById('totalCostSub').textContent = `Total: ${formatCurrency(totalCost)} (${count} reg.)`;
-      document.getElementById('avgKm').textContent = entriesWithKm.length > 0 ? `${Math.round(avgKm)} km` : '-- km';
-      document.getElementById('avgConsumptionSub').textContent = avgConsumption > 0
-        ? `Média: ${formatNumber(avgConsumption, 1)} L/100km`
-        : 'Adiciona km para ver L/100km';
-
-      const listEl = document.getElementById('entryList');
-      if (count === 0) {
-        listEl.innerHTML = `
-          <div class="empty-state">
-            <strong>Ainda sem registos</strong>
-            <p>Toca no botão <strong>+</strong> em baixo para registar o teu primeiro abastecimento.</p>
-          </div>`;
-        return;
-      }
-
-      listEl.innerHTML = entries.map(item => {
-        const pricePerLiter = item.liters > 0 ? item.amount / item.liters : 0;
-        const hasKm = item.km && item.km > 0;
-        const consumption = hasKm ? ((item.liters / item.km) * 100).toFixed(1).replace('.', ',') : null;
-
-        return `
-          <div class="entry-card" onclick="openFormModal(${item.id})">
-            <div class="entry-top">
-              <div>
-                <div class="entry-station">${escapeHTML(item.station)}</div>
-                <div class="entry-date">${formatDatePT(item.date)}</div>
-              </div>
-              <div class="entry-price">${formatCurrency(item.amount)}</div>
-            </div>
-            <div class="entry-details">
-              <span class="badge">${escapeHTML(item.fuelType)}</span>
-              <span>${formatNumber(item.liters, 2)} L (${formatNumber(pricePerLiter, 3)} €/L)</span>
-              ${hasKm
-                ? `<span class="badge badge-km">${item.km} km (${consumption} L/100)</span>`
-                : `<span class="badge badge-pending">+ Adicionar Km</span>`
-              }
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function openFormModal(id = null) {
-      const modal = document.getElementById('formModal');
-      const title = document.getElementById('modalTitle');
-      const deleteBtn = document.getElementById('deleteBtn');
-
-      if (id) {
-        const item = entries.find(e => e.id === id);
-        if (!item) return;
-        title.textContent = 'Editar Abastecimento';
-        document.getElementById('entryId').value = item.id;
-        document.getElementById('dateInput').value = item.date;
-        document.getElementById('stationInput').value = item.station;
-        document.getElementById('fuelTypeInput').value = item.fuelType;
-        document.getElementById('amountInput').value = String(item.amount).replace('.', ',');
-        document.getElementById('litersInput').value = String(item.liters).replace('.', ',');
-        document.getElementById('kmInput').value = item.km ? String(item.km).replace('.', ',') : '';
-        deleteBtn.style.display = 'block';
-      } else {
-        title.textContent = 'Novo Abastecimento';
-        document.getElementById('fuelForm').reset();
-        document.getElementById('entryId').value = '';
-        document.getElementById('dateInput').value = getTodayISO();
-        deleteBtn.style.display = 'none';
-      }
-
-      modal.classList.add('open');
-    }
-
-    function saveEntry(event) {
-      event.preventDefault();
-      const idVal = document.getElementById('entryId').value;
-      const date = document.getElementById('dateInput').value;
-      const station = document.getElementById('stationInput').value.trim();
-      const fuelType = document.getElementById('fuelTypeInput').value;
-      const amount = parseDecimal(document.getElementById('amountInput').value);
-      const liters = parseDecimal(document.getElementById('litersInput').value);
-      const kmRaw = parseDecimal(document.getElementById('kmInput').value);
-      const km = !isNaN(kmRaw) && kmRaw > 0 ? kmRaw : null;
-
-      if (isNaN(amount) || isNaN(liters) || amount <= 0 || liters <= 0) {
-        alert('Por favor, insere valores válidos para o valor em euros e os litros.');
-        return;
-      }
-
-      if (idVal) {
-        const idx = entries.findIndex(e => e.id === Number(idVal));
-        if (idx !== -1) {
-          entries[idx] = { ...entries[idx], date, station, fuelType, amount, liters, km };
-        }
-      } else {
-        entries.push({
-          id: Date.now(),
-          date,
-          station,
-          fuelType,
-          amount,
-          liters,
-          km
-        });
-      }
-
-      saveToStorage();
-      closeModal('formModal');
-    }
-
-    function deleteEntry() {
-      const idVal = Number(document.getElementById('entryId').value);
-      if (confirm('Tens a certeza que queres apagar este abastecimento?')) {
-        entries = entries.filter(e => e.id !== idVal);
-        saveToStorage();
-        closeModal('formModal');
-      }
-    }
-
-    function openBackupModal() {
-      document.getElementById('backupModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function closeOnBackdrop(event, id) {
-      if (event.target.id === id) closeModal(id);
-    }
-
-    function exportData() {
-      const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `combustivel-backup-${getTodayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            entries = imported;
-            saveToStorage();
-            closeModal('backupModal');
-            alert('Dados importados com sucesso!');
-          } else {
-            alert('Ficheiro inválido.');
-          }
-        } catch {
-          alert('Erro ao ler o ficheiro.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    render();
-  </script>
-</body>
-</html>
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow
