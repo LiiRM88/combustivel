@@ -120,6 +120,33 @@
       margin: 0 0 12px 4px;
     }
 
+    /* Separadores Histórico / Resumo Mensal */
+    .tabs {
+      display: flex;
+      background: #e2e8f0;
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
     .entry-list {
       display: flex;
       flex-direction: column;
@@ -194,6 +221,74 @@
     .badge-pending {
       background: #fffbeb;
       color: #d97706;
+    }
+
+    /* Cartões do Resumo Mensal */
+    .month-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .month-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .month-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .month-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .month-stat {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .month-stat-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .month-stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .month-stat-value.km {
+      color: #059669;
+    }
+
+    .month-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     .empty-state {
@@ -381,12 +476,34 @@
         <span class="stat-value" id="avgKm">0 km</span>
         <span class="stat-sub" id="avgConsumptionSub">Consumo: -- L/100km</span>
       </div>
+      <div class="stat-card">
+        <span class="stat-label">Média Gasta / Mês</span>
+        <span class="stat-value" id="avgMonthCost">0,00 €</span>
+        <span class="stat-sub" id="avgMonthCostSub">-- meses</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Média Km / Mês</span>
+        <span class="stat-value" id="avgMonthKm">-- km</span>
+        <span class="stat-sub" id="avgMonthKmSub">-- meses com km</span>
+      </div>
     </div>
   </header>
 
   <main>
-    <p class="section-title">Histórico de Abastecimentos (toca para editar)</p>
-    <div id="entryList" class="entry-list"></div>
+    <div class="tabs">
+      <button class="tab active" id="tabHistory" onclick="switchTab('history')">Histórico</button>
+      <button class="tab" id="tabMonthly" onclick="switchTab('monthly')">Resumo Mensal</button>
+    </div>
+
+    <div id="historyView">
+      <p class="section-title">Histórico de Abastecimentos (toca para editar)</p>
+      <div id="entryList" class="entry-list"></div>
+    </div>
+
+    <div id="monthlyView" style="display:none;">
+      <p class="section-title">Resumo de cada mês</p>
+      <div id="monthList" class="entry-list"></div>
+    </div>
   </main>
 
   <button class="fab" aria-label="Adicionar abastecimento" onclick="openFormModal()">+</button>
@@ -469,6 +586,12 @@
   <script>
     const STORAGE_KEY = 'fuel_tracker_entries_v1';
     let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let currentTab = 'history';
+
+    const MONTH_NAMES = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
 
     function parseDecimal(val) {
       if (!val) return NaN;
@@ -489,6 +612,11 @@
       return `${d}/${m}/${y}`;
     }
 
+    function formatMonthPT(monthKey) {
+      const [y, m] = monthKey.split('-');
+      return `${MONTH_NAMES[Number(m) - 1]} ${y}`;
+    }
+
     function getTodayISO() {
       const now = new Date();
       const offset = now.getTimezoneOffset();
@@ -501,11 +629,41 @@
       render();
     }
 
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabHistory').classList.toggle('active', tab === 'history');
+      document.getElementById('tabMonthly').classList.toggle('active', tab === 'monthly');
+      document.getElementById('historyView').style.display = tab === 'history' ? 'block' : 'none';
+      document.getElementById('monthlyView').style.display = tab === 'monthly' ? 'block' : 'none';
+    }
+
+    // Agrupa os abastecimentos por mês (AAAA-MM), do mais recente para o mais antigo
+    function getMonthlySummary() {
+      const months = {};
+      entries.forEach(e => {
+        if (!e.date) return;
+        const key = e.date.slice(0, 7);
+        if (!months[key]) {
+          months[key] = { key, cost: 0, liters: 0, count: 0, km: 0, kmLiters: 0, kmCount: 0 };
+        }
+        const m = months[key];
+        m.cost += e.amount;
+        m.liters += e.liters;
+        m.count += 1;
+        if (e.km && e.km > 0) {
+          m.km += e.km;
+          m.kmLiters += e.liters;
+          m.kmCount += 1;
+        }
+      });
+      return Object.values(months).sort((a, b) => b.key.localeCompare(a.key));
+    }
+
     function render() {
       // Ordenar por data mais recente primeiro
       entries.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
 
-      // Calcular estatísticas
+      // Calcular estatísticas por depósito
       const count = entries.length;
       const totalCost = entries.reduce((sum, e) => sum + e.amount, 0);
       const avgCost = count > 0 ? totalCost / count : 0;
@@ -523,6 +681,30 @@
         ? `Média: ${formatNumber(avgConsumption, 1)} L/100km`
         : 'Adiciona km para ver L/100km';
 
+      // Calcular médias mensais
+      const months = getMonthlySummary();
+      const monthsWithKm = months.filter(m => m.kmCount > 0);
+      const avgMonthCost = months.length > 0 ? totalCost / months.length : 0;
+      const avgMonthKm = monthsWithKm.length > 0
+        ? monthsWithKm.reduce((sum, m) => sum + m.km, 0) / monthsWithKm.length
+        : 0;
+
+      document.getElementById('avgMonthCost').textContent = formatCurrency(avgMonthCost);
+      document.getElementById('avgMonthCostSub').textContent = months.length > 0
+        ? `Com base em ${months.length} ${months.length === 1 ? 'mês' : 'meses'}`
+        : 'Sem meses registados';
+      document.getElementById('avgMonthKm').textContent = monthsWithKm.length > 0
+        ? `${Math.round(avgMonthKm).toLocaleString('pt-PT')} km`
+        : '-- km';
+      document.getElementById('avgMonthKmSub').textContent = monthsWithKm.length > 0
+        ? `Com base em ${monthsWithKm.length} ${monthsWithKm.length === 1 ? 'mês' : 'meses'} com km`
+        : 'Adiciona km para ver a média';
+
+      renderHistory(count);
+      renderMonthly(months);
+    }
+
+    function renderHistory(count) {
       const listEl = document.getElementById('entryList');
       if (count === 0) {
         listEl.innerHTML = `
@@ -554,6 +736,47 @@
                 ? `<span class="badge badge-km">${item.km} km (${consumption} L/100)</span>`
                 : `<span class="badge badge-pending">+ Adicionar Km</span>`
               }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMonthly(months) {
+      const listEl = document.getElementById('monthList');
+      if (months.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <strong>Ainda sem meses para mostrar</strong>
+            <p>Os resumos aparecem aqui assim que registares abastecimentos.</p>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = months.map(m => {
+        const consumption = m.km > 0 ? (m.kmLiters / m.km) * 100 : 0;
+        const pending = m.count - m.kmCount;
+
+        return `
+          <div class="month-card">
+            <div class="month-header">
+              <div class="month-name">${formatMonthPT(m.key)}</div>
+              <div class="month-count">${m.count} ${m.count === 1 ? 'abastecimento' : 'abastecimentos'}</div>
+            </div>
+            <div class="month-grid">
+              <div class="month-stat">
+                <span class="month-stat-label">Gasto em combustível</span>
+                <span class="month-stat-value">${formatCurrency(m.cost)}</span>
+              </div>
+              <div class="month-stat">
+                <span class="month-stat-label">Quilómetros feitos</span>
+                <span class="month-stat-value km">${m.kmCount > 0 ? Math.round(m.km).toLocaleString('pt-PT') + ' km' : '-- km'}</span>
+              </div>
+            </div>
+            <div class="month-footer">
+              <span>${formatNumber(m.liters, 2)} L</span>
+              ${consumption > 0 ? `<span class="badge badge-km">${formatNumber(consumption, 1)} L/100km</span>` : ''}
+              ${pending > 0 ? `<span class="badge badge-pending">${pending} sem km</span>` : ''}
             </div>
           </div>
         `;
